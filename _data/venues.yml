@@ -20,6 +20,10 @@
   url: https://colmweb.org/
   color: "#1f6f5c"
 
+"MedWM":
+  url: https://med-wm.github.io/aaai27-mwm/
+  color: "#8a5a00"
+
 "arXiv":
   url: https://arxiv.org/
   color: "#b31b1b"

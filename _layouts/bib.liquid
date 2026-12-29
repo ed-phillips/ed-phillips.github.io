@@ -151,7 +151,13 @@
     {% if entry.type == 'article' %}
       {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
     {% elsif proceedings contains entry.type %}
-      {% capture entrytype %}<em>{{ entry.booktitle }}</em>{% endcapture %}
+      {% comment %}
+        venue_text overrides the displayed venue when the booktitle needs to
+        stay as the official citation has it, e.g. because it already ends in
+        the year. It is in filtered_bibtex_keywords, so the copyable bibtex
+        keeps the booktitle.
+      {% endcomment %}
+      {% capture entrytype %}<em>{{ entry.venue_text | default: entry.booktitle }}</em>{% endcapture %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
     {% else %}
